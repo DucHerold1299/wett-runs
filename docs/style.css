@@ -1,0 +1,91 @@
+:root {
+  --bg: #f6f7f9; --card: #fff; --ink: #1c2330; --muted: #5d6676; --line: #e2e5ea;
+  --accent: #1f6feb; --good: #1a7f37; --bad: #c62828; --warn-bg: #fff6e0; --warn-line: #f0c36d;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11151c; --card: #1a202a; --ink: #e6e9ef; --muted: #9aa3b2; --line: #2b3340;
+          --accent: #58a6ff; --good: #3fb950; --bad: #f47067; --warn-bg: #2d2615; --warn-line: #7a5f1f; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+header { background: var(--card); border-bottom: 1px solid var(--line); padding-top: 16px; position: sticky; top: 0; z-index: 5; }
+h1 { margin: 0; font-size: 24px; }
+h2 { font-size: 18px; margin: 28px 0 10px; }
+.sub { margin: 4px 0; color: var(--muted); }
+.meta { margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+nav { display: flex; gap: 4px; overflow-x: auto; }
+nav button { border: 0; background: none; padding: 10px 12px; font: inherit; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; }
+nav button.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+main { padding-top: 20px; padding-bottom: 40px; }
+.tab { display: none; } .tab.active { display: block; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.big { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.muted, .hint { color: var(--muted); }
+.hint { font-size: 14px; }
+.warn { background: var(--warn-bg); border: 1px solid var(--warn-line); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 14px; }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 8px 0; }
+.bar > span { display: block; height: 100%; background: var(--accent); }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: var(--line); }
+.pill.good { background: var(--good); color: #fff; } .pill.bad { background: var(--bad); color: #fff; }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .02em; }
+td.num, th.num { text-align: right; }
+.tablewrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+tr.click { cursor: pointer; } tr.click:hover { background: var(--bg); }
+tr.detail td { background: var(--bg); font-size: 13px; }
+.filters, .calcrow { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+select, input, button { font: inherit; padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--ink); }
+button { cursor: pointer; } 
+input[type=range] { width: 100%; padding: 0; border: 0; }
+input.odds { width: 80px; } input.prob { width: 70px; }
+label { display: block; margin-bottom: 10px; }
+.prose p, .prose li { max-width: 75ch; }
+.formchips span { display: inline-block; width: 20px; text-align: center; border-radius: 4px; margin-right: 2px; color: #fff; font-size: 12px; }
+.S { background: var(--good); } .U { background: #8a8f98; } .N { background: var(--bad); }
+footer { color: var(--muted); font-size: 13px; padding-bottom: 30px; }
+.chk { display: inline-flex; gap: 6px; align-items: center; margin: 0; font-size: 14px; }
+.chk input { width: auto; }
+.gamehead { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.gameprob { font-variant-numeric: tabular-nums; }
+.tester { border-left: 3px solid var(--line); padding: 4px 10px; margin: 8px 0; }
+.tester.research { border-left-color: var(--accent); }
+details summary { cursor: pointer; color: var(--accent); margin-top: 8px; }
+body.locked header, body.locked main, body.locked footer { display: none; }
+.login { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.login form { width: 100%; max-width: 340px; display: grid; gap: 10px; }
+.login h1 { margin: 0; }
+.login button { background: var(--accent); color: #fff; border-color: var(--accent); }
+[hidden] { display: none !important; }
+/* v5: Handy, Barrierefreiheit, neue Bereiche */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.warn.bad { border-color: var(--bad); }
+.tablewrap { -webkit-overflow-scrolling: touch; margin: 8px 0; }
+.card .tablewrap { border: 0; background: none; }
+.tablewrap table { min-width: 100%; }
+td .muted { font-size: 12px; }
+dl.facts { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin: 10px 0; font-size: 14px; }
+dl.facts dt { color: var(--muted); } dl.facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+.next .big { margin: 6px 0; }
+ul.legs { margin: 8px 0; padding-left: 18px; }
+h3 { font-size: 16px; margin: 4px 0 8px; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+input, select { font-size: 16px; }            /* verhindert Zoom auf iOS */
+input.odds, input.prob { width: 90px; text-align: right; }
+.login label { margin: 0; }
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  header { padding-top: 8px; }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  h1 { font-size: 18px; }
+  .head .meta { font-size: 11px; margin: 0; text-align: right; }
+  nav button { padding: 8px 9px; font-size: 14px; }
+  .card { padding: 12px; }
+  .big { font-size: 24px; }
+  th, td { padding: 5px 6px; }
+  .gameprob { width: 100%; }
+}

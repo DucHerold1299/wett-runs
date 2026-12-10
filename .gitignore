@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+data/wetten.sqlite
+docs/data/*.json
+!docs/data/keyinfo.json

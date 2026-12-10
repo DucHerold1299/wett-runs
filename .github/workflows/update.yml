@@ -1,0 +1,66 @@
+name: Tägliches Daten-Update
+
+on:
+  schedule:
+    - cron: "15 5 * * *"    # 06:15 Uhr Berlin (Winter), inkl. Tipico-Quoten falls ODDS_API_KEY gesetzt
+    - cron: "15 16 * * *"   # 17:15 Uhr Berlin, holt neu veröffentlichte Wochenend-Quoten
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Abhängigkeiten
+        run: pip install cryptography==44.0.0
+      - name: Datenbank entschlüsseln
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: |
+          if [ -f data/wetten.sqlite.enc ]; then python scripts/crypt.py dec data/wetten.sqlite.enc data/wetten.sqlite; fi
+      - name: Daten laden, Datenbank aktualisieren, Prognosen berechnen
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: python scripts/update.py
+      - name: Verschlüsseln (nur geänderte Inhalte)
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: |
+          python scripts/crypt.py encdb data/wetten.sqlite data/wetten.sqlite.enc
+          rm data/wetten.sqlite
+          python scripts/crypt.py encdir docs/data
+      - name: Änderungen speichern
+        run: |
+          git config user.name "wett-runs-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs/data
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen."
+            exit 0
+          fi
+          git commit -m "Daten-Update $(date -u +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            echo "Push fehlgeschlagen, neuer Versuch in 20 s ($i/3)"
+            sleep 20
+          done
+          exit 1
+      - name: Bei Fehler ein Issue anlegen
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "${{ github.repository }}" \
+            --title "Daten-Update fehlgeschlagen ($(date -u +'%Y-%m-%d %H:%M') UTC)" \
+            --body "Der Lauf ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} ist fehlgeschlagen. Häufige Ursachen: Secret SITE_PASSWORD fehlt, football-data.co.uk nicht erreichbar oder zu wenige Daten (Abbruch ohne Änderungen)."

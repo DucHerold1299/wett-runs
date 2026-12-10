@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wett-Runs</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body class="locked">
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="card" action="javascript:void(0)">
+    <h1>Wett-Runs</h1>
+    <label for="pw">Passwort</label>
+    <input type="password" id="pw" autocomplete="current-password" required>
+    <label class="chk"><input type="checkbox" id="remember"> auf diesem Gerät angemeldet bleiben</label>
+    <button type="submit">Öffnen</button>
+    <p id="loginErr" class="neg" role="alert"></p>
+  </form>
+</div>
+
+<header>
+  <div class="wrap head">
+    <h1>Wett-Runs</h1>
+    <p class="meta"><span id="meta">Lade Daten …</span> · <a href="#" id="logout">Abmelden</a></p>
+  </div>
+  <nav class="wrap" id="tabs" role="tablist" aria-label="Bereiche">
+    <button role="tab" aria-selected="true" data-tab="runs" class="active">Runs</button>
+    <button role="tab" aria-selected="false" data-tab="slips">Wettscheine</button>
+    <button role="tab" aria-selected="false" data-tab="combos">Kombi-Kandidaten</button>
+    <button role="tab" aria-selected="false" data-tab="games">Spiele &amp; Tester</button>
+    <button role="tab" aria-selected="false" data-tab="calc">Schein bauen</button>
+    <button role="tab" aria-selected="false" data-tab="model">Modellgüte</button>
+    <button role="tab" aria-selected="false" data-tab="tipster">Tipster</button>
+    <button role="tab" aria-selected="false" data-tab="info">Info</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div id="banners"></div>
+
+  <section id="runs" class="tab active" role="tabpanel">
+    <div id="nextSlip"></div>
+    <div class="warn"><strong>Ehrlich gerechnet:</strong> Jede Wette hat wegen der Marge einen negativen Erwartungswert. Ein 2,00-Schein trifft realistisch in etwa 47 % der Fälle. Tipico zahlt laut Sekundärquellen höchstens 100.000 € pro Wette und 7 Tage aus (bitte in den AGB prüfen).</div>
+    <div id="runCards" class="grid3"></div>
+  </section>
+
+  <section id="slips" class="tab" role="tabpanel">
+    <p class="hint">Wettscheine mit echten Tipico-Quoten, immer mit Zeitpunkt der Prüfung. Vor dem Platzieren bei Tipico erneut prüfen.</p>
+    <div id="slipList"></div>
+  </section>
+
+  <section id="combos" class="tab" role="tabpanel">
+    <div class="warn">Automatisch berechnete Kandidaten für die nächsten Tage, nur aus Spielen, bei denen die Tester nicht uneinig sind. Chance = margenbereinigte Marktquote. Quote = Tipico, wenn automatisch geladen, sonst Ø-Marktquote. „Marge kostet“ zeigt, wie viel vom fairen Wert der Schein durch die Buchmacher-Marge verliert; bei Kombis addiert sie sich.</div>
+    <div id="comboList"></div>
+  </section>
+
+  <section id="games" class="tab" role="tabpanel">
+    <div class="filters">
+      <label class="sr" for="leagueFilter">Liga</label>
+      <select id="leagueFilter"><option value="">Alle Ligen</option></select>
+      <label class="sr" for="teamFilter">Team</label>
+      <input id="teamFilter" placeholder="Team suchen …">
+      <label class="chk"><input type="checkbox" id="only2" checked> nur Spiele mit Tipp ab Quote 2,00</label>
+      <label class="chk"><input type="checkbox" id="onlyAgree"> nur wenn alle Tester einig</label>
+    </div>
+    <p class="hint">Die Chance stammt aus den margenbereinigten Marktquoten, denn sie war im Rückblick am genauesten. Die drei Tester (xG-Modell, Elo, Heim-/Auswärtsform) und die tägliche Claude-Recherche liefern Begründungen und Warnsignale, aber keinen belegten Vorteil gegenüber dem Markt.</p>
+    <div id="gameList"></div>
+    <details class="card"><summary>Ergebnisse der letzten 10 Tage <span id="resultsCount" class="muted"></span></summary>
+      <div class="tablewrap"><table id="resultTable"></table></div>
+    </details>
+  </section>
+
+  <section id="calc" class="tab" role="tabpanel">
+    <p class="hint">Stelle einen Schein zusammen und trage die aktuelle Tipico-Quote je Tipp ein. Der Schein bleibt auf diesem Gerät gespeichert. Tipps aus demselben Spiel werden blockiert, weil sie voneinander abhängen.</p>
+    <div class="card">
+      <div class="calcrow">
+        <label class="sr" for="calcGame">Spiel</label><select id="calcGame"></select>
+        <label class="sr" for="calcPick">Tipp</label><select id="calcPick"></select>
+        <button id="calcAdd" class="primary">Hinzufügen</button>
+        <button id="calcClear">Schein leeren</button>
+      </div>
+      <div id="calcWarn" role="alert"></div>
+      <div class="tablewrap"><table id="calcTable"></table></div>
+      <div id="calcSummary"></div>
+    </div>
+  </section>
+
+  <section id="model" class="tab" role="tabpanel">
+    <p class="hint">Rückblick auf die laufende Saison: Jedes Spiel wurde nur mit Daten von vor dem Spieltag vorhergesagt.</p>
+    <div id="modelStats"></div>
+  </section>
+
+  <section id="tipster" class="tab" role="tabpanel">
+    <div class="card prose">
+      <h2>Tipster: nur fair getrackt</h2>
+      <p>Unabhängige Auswertungen zeigen: Nur ein kleiner Teil der Tipster schlägt dauerhaft die Schlussquote. Ein einzelner Tipster mit unabhängig geprüfter Bilanz über mindestens 1.000 Tipps und positivem CLV war nicht belegbar. Deshalb gelten hier strenge Regeln:</p>
+      <ol>
+        <li>Nur Tipps von Plattformen mit Zeitstempel und Quotenprüfung (z. B. Tipstrr, Blogabet nur verifiziert, Betstamp, Pyckio), nie von Screenshots oder Social Media.</li>
+        <li>Jeder Tipp wird hier mit Zeitstempel, genannter Quote, Tipico-Quote, Schlussquote und Ergebnis erfasst. Gelöschte Tipps zählen als verloren.</li>
+        <li>Bewertet wird nach CLV (genannte Quote gegenüber Schlussquote), nicht nach Trefferquote.</li>
+        <li>Gewicht = Tipps / (Tipps + 1.000), also unter 300 Tipps praktisch null. Tipster fließen nicht in die Wahrscheinlichkeit ein, solange die eigene Bilanz es nicht belegt.</li>
+        <li>Bezahlte Abo-Tipps werden nicht wiedergegeben; bei öffentlichen nur Link und eigene Kennzahlen.</li>
+      </ol>
+    </div>
+    <div id="tipsterStats"></div>
+  </section>
+
+  <section id="info" class="tab" role="tabpanel">
+    <div class="card prose">
+      <h2>Aufbau</h2>
+      <ul>
+        <li><strong>Datenbank:</strong> <code>data/wetten.sqlite.enc</code> (verschlüsselt) mit Ergebnissen, xG, Schüssen, Eröffnungs- und Schlussquoten, kommenden Spielen, Prognosen, Tester-Einschätzungen und Tipico-Quoten.</li>
+        <li><strong>Update:</strong> täglich um 06:15 und 17:15 Uhr per GitHub Action. Bei zu wenigen Daten bricht es ab, statt leere Prognosen zu speichern, und legt ein Issue an.</li>
+        <li><strong>Passwortschutz:</strong> Alle Daten liegen nur verschlüsselt (AES-256, Schlüssel per PBKDF2 mit 600.000 Runden) im Repository und werden im Browser entschlüsselt. „Angemeldet bleiben“ speichert nur einen nicht auslesbaren Schlüssel, nie das Passwort.</li>
+        <li><strong>Tipico-Quoten:</strong> automatisch über The Odds API, wenn ein Schlüssel hinterlegt ist, sonst von Hand mit Prüfzeitpunkt.</li>
+      </ul>
+      <h2>Wahrscheinlichkeit und Tester</h2>
+      <p>Die angezeigte Chance ist die margenbereinigte Marktquote (Power-Methode). Im Rückblick war sie genauer als das eigene Modell, jeder Tester und jede Mischung, und angeblicher „Value“ des Modells führte zu Verlusten. Die Tester bleiben als Begründung und Warnsignal:</p>
+      <ul>
+        <li><strong>Tester 1 · xG-Modell:</strong> Angriffs- und Abwehrstärke aus xG und Toren, Poisson mit Dixon-Coles-Korrektur.</li>
+        <li><strong>Tester 2 · Elo:</strong> Club Elo (clubelo.com), sonst eigenes Liga-Elo.</li>
+        <li><strong>Tester 3 · Heim-/Auswärtsform:</strong> letzte 8 Heim- bzw. Auswärtsspiele; im Konsens am schwächsten gewichtet.</li>
+        <li><strong>Recherche (Claude):</strong> täglich Ausfälle, Aufstellungen und Spielplan, mit Sofascore und FotMob als festen Quellen.</li>
+      </ul>
+      <p>Nicht im Modell: Verletzungen, Sperren, Aufstellungen, Rotation. Diese stehen nur in der Recherche und müssen vor jeder Wette geprüft werden.</p>
+      <h2>Verantwortungsvoll spielen</h2>
+      <p>Setze nur Geld ein, dessen Verlust dich nicht belastet. Hilfe und Selbsttests gibt es bei <a href="https://www.check-dein-spiel.de" rel="noopener">check-dein-spiel.de</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Daten: football-data.co.uk, clubelo.com, optional The Odds API. Recherche-Quellen u. a. Sofascore und FotMob. Keine Wettberatung. 18+.</footer>
+<script src="app.js?v=5"></script>
+</body>
+</html>
