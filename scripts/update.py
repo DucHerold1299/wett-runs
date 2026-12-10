@@ -21,6 +21,7 @@ import sqlite3
 import sys
 import unicodedata
 import urllib.parse
+import time
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 
@@ -375,10 +376,16 @@ def elo_probs(rh, ra):
 def load_clubelo(today, offline, log):
     if offline:
         return {}
-    try:
-        text, _ = fetch(f"http://api.clubelo.com/{today.isoformat()}", timeout=30)
-    except Exception as e:  # noqa: BLE001
-        log.append(f"Club Elo nicht erreichbar: {e}")
+    text, err = None, None
+    for attempt in range(3):
+        try:
+            text, _ = fetch(f"http://api.clubelo.com/{today.isoformat()}", timeout=60)
+            break
+        except Exception as e:  # noqa: BLE001
+            err = e
+            time.sleep(10 * (attempt + 1))
+    if text is None:
+        log.append(f"Club Elo nicht erreichbar (3 Versuche), eigenes Elo genutzt: {err}")
         return {}
     out = {}
     for r in rows(text):
