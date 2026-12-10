@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wett-Runs</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body class="locked">
 <div id="login" class="login" hidden>
@@ -29,6 +29,7 @@
     <button role="tab" aria-selected="false" data-tab="slips">Wettscheine</button>
     <button role="tab" aria-selected="false" data-tab="combos">Kombi-Kandidaten</button>
     <button role="tab" aria-selected="false" data-tab="games">Spiele &amp; Tester</button>
+    <button role="tab" aria-selected="false" data-tab="tables">Tabellen</button>
     <button role="tab" aria-selected="false" data-tab="calc">Schein bauen</button>
     <button role="tab" aria-selected="false" data-tab="model">Modellgüte</button>
     <button role="tab" aria-selected="false" data-tab="tipster">Tipster</button>
@@ -69,6 +70,12 @@
     <details class="card"><summary>Ergebnisse der letzten 10 Tage <span id="resultsCount" class="muted"></span></summary>
       <div class="tablewrap"><table id="resultTable"></table></div>
     </details>
+  </section>
+
+  <section id="tables" class="tab" role="tabpanel">
+    <div class="filters"><label class="sr" for="tableLeague">Liga</label><select id="tableLeague"></select></div>
+    <p class="hint">Live-Tabelle als offizielles, kostenloses Widget von Sofascore. Ergebnisse und xG je Spiel stehen bei jedem Spiel über den Sofascore- und FotMob-Link.</p>
+    <div id="tableFrame" class="widget"></div>
   </section>
 
   <section id="calc" class="tab" role="tabpanel">
@@ -131,6 +138,6 @@
 </main>
 
 <footer class="wrap">Daten: football-data.co.uk, clubelo.com, optional The Odds API. Recherche-Quellen u. a. Sofascore und FotMob. Keine Wettberatung. 18+.</footer>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

@@ -123,12 +123,26 @@ async function init() {
   const names = ["meta", "runs", "slips", "predictions", "combos", "backtest", "results", "research", "tipsters"];
   const vals = await Promise.all(names.map((n) => load(n).catch(() => null)));
   names.forEach((n, i) => (D[n] = vals[i]));
+  compat();
   const m = D.meta;
   $("#meta").textContent = m ? `Update: ${new Date(m.updatedAt).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })} · ${m.matchesInDb} Spiele · ${m.predictions} Prognosen` : "Noch kein Update.";
   if (m && Date.now() - new Date(m.updatedAt) > 24 * 36e5) banner(`Die Daten sind ${ago(Date.now() - new Date(m.updatedAt))} alt. Das automatische Update ist vermutlich fehlgeschlagen.`, "bad");
   if (!D.research) banner("Die tägliche Claude-Recherche hat noch keine Ergebnisse geliefert. Ausfälle und Aufstellungen sind deshalb noch nicht geprüft.");
   else if (Date.now() - new Date(D.research.updatedAt) > 30 * 36e5) banner(`Die Recherche ist ${ago(Date.now() - new Date(D.research.updatedAt))} alt.`);
   renderNext(); renderRuns(); renderSlips(); renderCombos(); renderGames(); renderResults(); initCalc(); renderModel(); renderTipsters();
+}
+
+// Ältere Datenstände (vor dem Umbau) lesbar halten, bis das nächste Update läuft
+function compat() {
+  (D.predictions?.items ?? []).forEach((p) => {
+    p.prob ??= p.blend; p.consensus ??= p.model ?? p.blend; p.margin ??= {}; p.probSource ??= "älterer Datenstand";
+    (p.picks2 ?? []).forEach((x) => { x.odds ??= x.marketOdds; x.oddsSource ??= "Ø Markt"; });
+  });
+  (D.combos?.items ?? []).forEach((c) => {
+    c.odds ??= c.marketOdds;
+    c.legs.forEach((l) => { l.odds ??= l.marketOdds; l.oddsSource ??= "Ø Markt"; l.agreement ??= "–"; });
+    c.fairOdds ??= 1 / c.prob; c.marginCost ??= 1 - c.odds * c.prob;
+  });
 }
 
 // ------------------------------------------------------------------ Tabs
@@ -401,3 +415,24 @@ function renderTipsters() {
     ? `<div class="tablewrap"><table><tr><th>Quelle</th><th class="num">Tipps</th><th class="num">ROI (Tipico)</th><th class="num">Ø CLV</th><th class="num">Gewicht</th></tr>${rows}</table></div>`
     : '<p class="muted">Noch keine Tipster-Tipps erfasst.</p>';
 }
+
+// ------------------------------------------------------------------ Tabellen (offizielle Sofascore-Widgets)
+// Erstellt mit dem kostenlosen Konfigurator auf widgets.sofascore.com, Saison 26/27.
+// Zur neuen Saison dort neu erzeugen und die URLs hier ersetzen.
+const SOFA = "https://widgets.sofascore.com/embed/tournament/";
+const WIDGETS = [
+  ["Premier League", "1/season/96668"], ["Bundesliga", "42/season/97464"], ["LaLiga", "36/season/97268"],
+  ["Serie A", "33/season/95836"], ["Ligue 1", "4/season/96127"],
+];
+function renderTables() {
+  const sel = $("#tableLeague");
+  if (sel.options.length) return;
+  sel.innerHTML = WIDGETS.map(([n], i) => `<option value="${i}">${esc(n)}</option>`).join("");
+  const show = () => {
+    const [n, path] = WIDGETS[sel.value];
+    $("#tableFrame").innerHTML = `<iframe title="Tabelle ${esc(n)} (Sofascore)" loading="lazy" src="${SOFA}${path}/standings?widgetTitle=${encodeURIComponent(n)}&showCompetitionLogo=true&widgetTheme=${matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"}" frameborder="0" scrolling="no"></iframe>`;
+  };
+  sel.onchange = show; show();
+}
+document.querySelector('#tabs button[data-tab="tables"]').addEventListener("click", renderTables);
+if (location.hash === "#tables") renderTables();
