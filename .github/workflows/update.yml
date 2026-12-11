@@ -2,8 +2,10 @@ name: Tägliches Daten-Update
 
 on:
   schedule:
-    - cron: "15 5 * * *"    # 06:15 Uhr Berlin (Winter), inkl. Tipico-Quoten falls ODDS_API_KEY gesetzt
-    - cron: "15 16 * * *"   # 17:15 Uhr Berlin, holt neu veröffentlichte Wochenend-Quoten
+    # GitHub startet geplante Läufe oft Stunden zu spät oder lässt sie aus.
+    # Deshalb fünf Termine am Tag (UTC); committet wird nur bei inhaltlichen Änderungen.
+    # football-data.co.uk veröffentlicht die Wochenendspiele meist erst Freitagnachmittag.
+    - cron: "17 4,9,13,17,21 * * *"
   workflow_dispatch: {}
 
 permissions:

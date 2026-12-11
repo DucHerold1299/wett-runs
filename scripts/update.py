@@ -52,7 +52,7 @@ LEAGUES = {
 }
 LNAME = {k: v[0] for k, v in LEAGUES.items()}
 # The Odds API: 500 Credits/Monat gratis. Ein Abruf (1 Markt, 1 Region) = 1 Credit.
-# Deshalb nur einmal täglich (Morgenlauf) und nur für diese Ligen: 12 × 30 = 360 Credits/Monat.
+# Deshalb höchstens einmal täglich (erster Lauf mit Spielen) und nur für diese Ligen: 12 × 30 = 360 Credits/Monat.
 ODDS_API_LEAGUES = ["E0", "E1", "D1", "D2", "SP1", "I1", "F1", "N1", "P1", "B1", "T1", "SC0"]
 
 HALF_LIFE_DAYS = 120
@@ -487,8 +487,8 @@ def load_tipico(con, fixtures, now, offline, log, meta):
     if offline or not key:
         meta["tipico"] = "Kein ODDS_API_KEY gesetzt: Tipico-Quoten werden nicht automatisch geladen."
         return
-    if datetime.now(timezone.utc).hour >= 12:
-        meta["tipico"] = "Tipico-Quoten werden nur im Morgenlauf geladen (Credit-Budget)."
+    if con.execute("SELECT 1 FROM tipico_odds WHERE fetched_at LIKE ? LIMIT 1", (now[:10] + "%",)).fetchone():
+        meta["tipico"] = "Tipico-Quoten wurden heute schon geladen (höchstens einmal pro Tag, Credit-Budget)."
         return
     by_league = {}
     for f in fixtures:

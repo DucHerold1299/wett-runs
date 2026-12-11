@@ -118,7 +118,7 @@
       <h2>Aufbau</h2>
       <ul>
         <li><strong>Datenbank:</strong> <code>data/wetten.sqlite.enc</code> (verschlüsselt) mit Ergebnissen, xG, Schüssen, Eröffnungs- und Schlussquoten, kommenden Spielen, Prognosen, Tester-Einschätzungen und Tipico-Quoten.</li>
-        <li><strong>Update:</strong> täglich um 06:15 und 17:15 Uhr per GitHub Action. Bei zu wenigen Daten bricht es ab, statt leere Prognosen zu speichern, und legt ein Issue an.</li>
+        <li><strong>Update:</strong> fünfmal täglich (5:17, 10:17, 14:17, 18:17 und 22:17 Uhr, GitHub startet oft verspätet) per GitHub Action. Die Wochenendspiele erscheinen in der Quelle meist erst Freitagnachmittag. Bei zu wenigen Daten bricht es ab, statt leere Prognosen zu speichern, und legt ein Issue an.</li>
         <li><strong>Passwortschutz:</strong> Alle Daten liegen nur verschlüsselt (AES-256, Schlüssel per PBKDF2 mit 600.000 Runden) im Repository und werden im Browser entschlüsselt. „Angemeldet bleiben“ speichert nur einen nicht auslesbaren Schlüssel, nie das Passwort.</li>
         <li><strong>Tipico-Quoten:</strong> automatisch über The Odds API, wenn ein Schlüssel hinterlegt ist, sonst von Hand mit Prüfzeitpunkt.</li>
       </ul>
