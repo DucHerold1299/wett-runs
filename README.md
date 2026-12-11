@@ -56,3 +56,7 @@ python -m http.server -d docs     # dann http://localhost:8000
 ```
 
 Keine Wettberatung. Wetten haben einen negativen Erwartungswert. Hilfe: [check-dein-spiel.de](https://www.check-dein-spiel.de). 18+.
+
+## Eingaben in der App
+
+Runs (Wette eintragen, gewonnen/verloren, Kontostand), Wettscheine (aus „Schein bauen“ speichern, Status, Schlussquoten) und Notizen lassen sich direkt auf der Seite eintragen. Die Seite verschlüsselt sie im Browser mit demselben Schlüssel und schreibt sie über die GitHub-API nach `docs/data/runs.json.enc`, `slips.json.enc` und `notes.json.enc`. Dafür braucht jedes Gerät einmal einen Fine-grained Token (nur Repository wett-runs, „Contents: Read and write“), der unter *Info* eingetragen wird. Er liegt nur verschlüsselt im Browser und wird beim Abmelden gelöscht.

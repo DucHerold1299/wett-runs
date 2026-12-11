@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wett-Runs</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body class="locked">
 <div id="login" class="login" hidden>
@@ -44,6 +44,7 @@
     <div id="nextSlip"></div>
     <div class="warn"><strong>Ehrlich gerechnet:</strong> Jede Wette hat wegen der Marge einen negativen Erwartungswert. Ein 2,00-Schein trifft realistisch in etwa 47 % der Fälle. Tipico zahlt laut Sekundärquellen höchstens 100.000 € pro Wette und 7 Tage aus (bitte in den AGB prüfen).</div>
     <div id="runCards" class="grid3"></div>
+    <div id="generalNote"></div>
   </section>
 
   <section id="slips" class="tab" role="tabpanel">
@@ -79,7 +80,7 @@
   </section>
 
   <section id="calc" class="tab" role="tabpanel">
-    <p class="hint">Stelle einen Schein zusammen und trage die aktuelle Tipico-Quote je Tipp ein. Der Schein bleibt auf diesem Gerät gespeichert. Tipps aus demselben Spiel werden blockiert, weil sie voneinander abhängen.</p>
+    <p class="hint">Stelle einen Schein zusammen und trage die aktuelle Tipico-Quote je Tipp ein. Der Entwurf bleibt auf diesem Gerät, bis du ihn unten als Wettschein speicherst. Tipps aus demselben Spiel werden blockiert, weil sie voneinander abhängen.</p>
     <div class="card">
       <div class="calcrow">
         <label class="sr" for="calcGame">Spiel</label><select id="calcGame"></select>
@@ -87,9 +88,27 @@
         <button id="calcAdd" class="primary">Hinzufügen</button>
         <button id="calcClear">Schein leeren</button>
       </div>
+      <details><summary>Spiel, das nicht in der Liste steht (z. B. Europapokal)</summary>
+        <div class="calcrow">
+          <label class="sr" for="ownMatch">Spiel</label><input id="ownMatch" placeholder="Heim – Gast">
+          <label class="sr" for="ownPick">Tipp</label><input id="ownPick" placeholder="Tipp, z. B. Sieg Heim">
+          <label class="sr" for="ownKick">Anstoß</label><input id="ownKick" type="datetime-local">
+          <button id="calcOwnAdd">Hinzufügen</button>
+        </div>
+      </details>
       <div id="calcWarn" role="alert"></div>
       <div class="tablewrap"><table id="calcTable"></table></div>
       <div id="calcSummary"></div>
+    </div>
+    <div class="card">
+      <h3>Als Wettschein speichern (alle Geräte)</h3>
+      <div class="calcrow">
+        <label class="sr" for="calcTitle">Titel</label><input id="calcTitle" placeholder="Titel (optional)">
+        <span id="calcRuns"></span>
+      </div>
+      <label class="sr" for="calcNote">Notiz</label><textarea id="calcNote" rows="2" placeholder="Notiz (optional)"></textarea>
+      <div class="calcrow"><button id="calcSave" class="primary">Als Wettschein speichern</button><span id="calcSaveMsg" class="savemsg" role="status"></span></div>
+      <p class="hint">Braucht einen GitHub-Token (siehe <a href="#info" data-goto="info">Info</a>). Gespeichert wird verschlüsselt im Repository.</p>
     </div>
   </section>
 
@@ -114,6 +133,24 @@
   </section>
 
   <section id="info" class="tab" role="tabpanel">
+    <div class="card prose" id="editCard">
+      <h2>Eingaben auf allen Geräten speichern</h2>
+      <p id="ghStatus"></p>
+      <p>Runs, Wettscheine und Notizen speichert die Seite verschlüsselt im GitHub-Repository. Dafür braucht jedes Gerät einmal einen GitHub-Token:</p>
+      <ol>
+        <li>Auf GitHub <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">einen neuen Fine-grained Token anlegen</a>.</li>
+        <li>Ablaufdatum wählen, z. B. 1 Jahr.</li>
+        <li><em>Repository access:</em> „Only select repositories“ → <strong>wett-runs</strong>.</li>
+        <li><em>Permissions → Repository permissions → Contents:</em> <strong>Read and write</strong>. Sonst nichts.</li>
+        <li>„Generate token“ klicken, den Token (beginnt mit <code>github_pat_</code>) kopieren und hier einfügen.</li>
+      </ol>
+      <div class="calcrow">
+        <label class="sr" for="ghToken">GitHub-Token</label><input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…">
+        <button id="ghSave" class="primary">Speichern</button><button id="ghRemove" hidden>Token entfernen</button>
+      </div>
+      <p id="ghMsg" class="savemsg" role="status"></p>
+      <p class="hint">Der Token wird nur verschlüsselt in diesem Browser abgelegt und beim Abmelden gelöscht. Er darf nur in wett-runs schreiben. Gib ihn nie im Chat oder an Dritte weiter.</p>
+    </div>
     <div class="card prose">
       <h2>Aufbau</h2>
       <ul>
@@ -138,6 +175,6 @@
 </main>
 
 <footer class="wrap">Daten: football-data.co.uk, clubelo.com, optional The Odds API. Recherche-Quellen u. a. Sofascore und FotMob. Keine Wettberatung. 18+.</footer>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
