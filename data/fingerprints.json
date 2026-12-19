@@ -1,8 +1,8 @@
 {
- "db": "a22f9ec46cc52c110558679c592bf5f7594dc3181a020237ecfdda49fb649dae",
- "docs/data/backtest.json": "3e46c0436586a82223d4b76dc9a21bc06e08910e2c19cd824bf1ae08404da664",
+ "db": "74828bd258d6d8aec6148b5368f45defbf7ffc8d1e850616b4d2fd73359541a1",
+ "docs/data/backtest.json": "cce21db1e6005178f67fe2ba824074fb7531b556b25b28cda6a5200ede0b7670",
  "docs/data/combos.json": "f83adddee98a76123dab04499c2ec8c396d554ff4098490c2cddf4e11bbe2100",
- "docs/data/meta.json": "92452951987463133699ca2ef4bdb4942c488f5f6de99b63bd47c5f1899ced87",
- "docs/data/predictions.json": "9c2b177ace7a43b1ba525f3a5cd84c7ddc77f2c34e571813eac40b8ff36d19d9",
- "docs/data/results.json": "33784c8f36bd0a0c44385aa2c8f6d8fd9a8264f2df7786d8e8eba3f2a6a403be"
+ "docs/data/meta.json": "c399324c2bc9cb978b54571f30c0d454fba26dc96c364f7880e1582920d7d79e",
+ "docs/data/predictions.json": "eca3365ea5eebbeef6f2a7232001aa16e56b3f09853eb8ace3eca1eb96bcd64d",
+ "docs/data/results.json": "d861d6f970f155bfcf23955c9886c47de900950758d6cc1abf1a1cf847a280a2"
 }
