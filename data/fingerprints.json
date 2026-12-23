@@ -1,8 +1,8 @@
 {
- "db": "ceca4295573239e9925a67064c9d8a6202b9304880bd67ff6b3c0583788dafaa",
+ "db": "835c0c65f84256cb0c672ed7369aa2a4438ac0c497c706635eccdcd93f987d64",
  "docs/data/backtest.json": "196305ca762eb8d43cb48878cdb573f473c000a0f4d2c7cb45c00ca5134363a8",
- "docs/data/combos.json": "e2f3499265af233cb00eadc246c9eb7ec9464a752fa795470256c9ca68cc3839",
- "docs/data/meta.json": "9831fc3c4587301e51ea9fc0baa1302b876e0b352fbd82fc89892f2da2927b4e",
- "docs/data/predictions.json": "075f27cfc2820a736e874e8c0698970a3a2581e447e51bac4150987980a18911",
- "docs/data/results.json": "a7e5bc8dcbcab56fadf534b91cf26dfe9a0841468372fced9bf003bfe487420b"
+ "docs/data/combos.json": "b36ca42e33e5cb5e93c8acc6fbe2af457f194f8705a74b5dd2854e61c3887cba",
+ "docs/data/meta.json": "06f52db1ea74267107ac7175d999366e6b3f6298208c96ec216b53c1e3ef9fbc",
+ "docs/data/predictions.json": "f1f825e075ba7da447a10c14c468a9dc1b018286600cb517a45fb17f54cccc04",
+ "docs/data/results.json": "ac12697dd96bb7f063769158510c232e9808723c40bbc2956b426b88ff3e2a20"
 }
