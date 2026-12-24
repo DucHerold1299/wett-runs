@@ -1,8 +1,8 @@
 {
- "db": "16dd773a404db216a9f471cd253a9630d5e6e7e08d58c868876ac475e8cbcda2",
- "docs/data/backtest.json": "196305ca762eb8d43cb48878cdb573f473c000a0f4d2c7cb45c00ca5134363a8",
+ "db": "ca0690fe704cc735966efc6eeff4973aabb0875e3c6b36fc94e305d5c4c47011",
+ "docs/data/backtest.json": "014cbc2b4d793685828fff470cd8f73befab28e40604a0a6680da128a6e65e27",
  "docs/data/combos.json": "b36ca42e33e5cb5e93c8acc6fbe2af457f194f8705a74b5dd2854e61c3887cba",
- "docs/data/meta.json": "49f1071a7e2ee8b182b70eff743213546fb4cbff8798c5646c0f2f6b32b7875c",
+ "docs/data/meta.json": "daed6858635992d5c3464da1854d97f12ffae013889d740a1b64965c2a5c04b7",
  "docs/data/predictions.json": "8da51807109a466421ed3bf4842c66805c2139523eff35fa6ec4a978359048e7",
- "docs/data/results.json": "cf771325b43a2b38ce3e5e5069694a9afc159a512495a5719cdd5995566f5d76"
+ "docs/data/results.json": "5af8928c720cc0bb307b1dc05a564e85fbbaf789692b7afe7585cd5f584f81d2"
 }
